@@ -1,4 +1,3 @@
-# Hecate
 Hecate offers several commands as well as some default command line options.  `hecate -h` or `hecate --help`  will display the common command line options and the available commands.  User `hecate help <command>` to get help on a specific command.
 
 ```
