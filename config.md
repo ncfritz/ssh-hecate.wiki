@@ -39,7 +39,7 @@ optional arguments:
 
 == Show Configuration ==
 ```
-Pinky:bin ncfritz$ ./hecate config -g 
+Pinky:bin ncfritz$ ./hecate config
 
    Scope | consul_host                    | consul_port | consul_token                             | consul_dc                      | consul_verify_ssl
 ---------+--------------------------------+-------------+------------------------------------------+--------------------------------+------------------
