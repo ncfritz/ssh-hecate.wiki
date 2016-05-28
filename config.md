@@ -23,6 +23,7 @@ On-disk config is stored in JSON format as follows:
 
 All configuration is optional, however, Hecate requires a `consul_host` and a `consul_port` to operate properly.  By default these values are not set.
 
+== Help ==
 ```
 usage: hecate config [-h] [--global] [--edit]
 
@@ -30,4 +31,48 @@ optional arguments:
   -h, --help    show this help message and exit
   --global, -g  Global configuration
   --edit, -e    Edit configuration
+```
+
+== Options ==
+* `--edit` - creates or overwrites the existing configuration and stores it to disk
+* `--global` - when specified with `--edit`, this will modify the global configuration - `/usr/local/hecate/etc/config.json`.  When not specified, the local user config will be edited - `~/.hecate/config.json`
+
+== Show Configuration ==
+```
+Pinky:bin ncfritz$ ./hecate config -g 
+
+   Scope | consul_host                    | consul_port | consul_token                             | consul_dc                      | consul_verify_ssl
+---------+--------------------------------+-------------+------------------------------------------+--------------------------------+------------------
+ Default | 127.0.0.1                      | 8500        |                                          |                                | 
+  Global | 10.0.0.115                     | 8600        | 23f20b4b-ca08-4f2a-8edc-f6e6aff544d4     | dc1                            | True
+    User | 10.10.15.23                    | 8675        | 88c94d8f-885b-40ec-ad50-b839d64f48ac     | local                          | False
+    Args |                                |             |                                          |                                | False
+---------+--------------------------------+-------------+------------------------------------------+--------------------------------+------------------
+  Merged | 10.10.15.23                    | 8675        | 88c94d8f-885b-40ec-ad50-b839d64f48ac     | local                          | False
+```
+
+If the user wanted to override the `consul_token` and `consul_verify_ssl` they could specify `--consul-data-center` and `--consul-verify-ssl`.  **NOTE:** The command list arguments must be specified every time you run Hecate if you wish to override stored values.
+
+```
+Pinky:bin ncfritz$ ./hecate --consul-data-center test --consul-verify-ssl config 
+
+   Scope | consul_host                    | consul_port | consul_token                             | consul_dc                      | consul_verify_ssl
+---------+--------------------------------+-------------+------------------------------------------+--------------------------------+------------------
+ Default | 127.0.0.1                      | 8500        |                                          |                                | 
+  Global | 10.0.0.115                     | 8600        | 23f20b4b-ca08-4f2a-8edc-f6e6aff544d4     | dc1                            | True
+    User | 10.10.15.23                    | 8675        | 88c94d8f-885b-40ec-ad50-b839d64f48ac     | local                          | False
+    Args |                                |             |                                          | test                           | True
+---------+--------------------------------+-------------+------------------------------------------+--------------------------------+------------------
+  Merged | 10.10.15.23                    | 8675        | 88c94d8f-885b-40ec-ad50-b839d64f48ac     | test                           | True
+```
+
+== Edit/Create Configuration ==
+```
+Pinky:bin ncfritz$ sudo ./hecate config -g -e
+Password:
+Consul host [IP]: 10.0.0.115
+Consul port: 8600
+Token: 23f20b4b-ca08-4f2a-8edc-f6e6aff544d4
+Data Center: dc1
+Verify SSL [y/N]: y
 ```
