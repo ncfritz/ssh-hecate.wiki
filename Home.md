@@ -27,6 +27,17 @@ Valid commands:
 ```
 
 ## Common Options
+* `--help` - Displays the help for Hecate.  When used with a sub-command displays the help specific to that sub-command
+* `--verbose` - Enable verbose logging.  It is recommended to use the `-v` variant of this flag if you want to specify the log level to use
+  * `-v` - `logging.ERROR`
+  * `-vv` - `logging.WARNING`
+  * `-vvv` - `logging.INFO`
+  * `-vvvv` - `logging.DEBUG`
+* `--consul-host` - Overrides any global or user config for the Consul host to connect to
+* `--consul-port` - Overrides any global or user config for the Consul port to connect to
+* `--consul-token` - Overrides any global or user config for the auth token to use for connecting to Consul
+* `--consul-data-center` - Overrides and global or user config for the Consul data center to connect to
+* `--consul-verify-ssl` - When present will force the Consul connection to connect over SSL 
 
 ## Commands
 * [`provision`](wiki/provision) - seeds a public key to Consul, creating a private/public key pair is necessary
