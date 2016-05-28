@@ -68,7 +68,7 @@ Pinky:bin ncfritz$ ./hecate --consul-data-center test --consul-verify-ssl config
 
 == Edit/Create Configuration ==
 ```
-Pinky:bin ncfritz$ sudo ./hecate config -g -e
+Pinky:bin ncfritz$ sudo ./hecate config --edit --globl
 Password:
 Consul host [IP]: 10.0.0.115
 Consul port: 8600
