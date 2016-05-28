@@ -1,4 +1,5 @@
 Hecate consists of two primary concepts:
+
 1. Users
 2. Public keys
 
