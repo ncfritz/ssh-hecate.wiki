@@ -1,6 +1,6 @@
 Hecate's daemon mode will run the synchronization process in a continuous loop every `X` seconds, where `X` is specified by `FREQUENCY + JITTER`.  This is the same mode of operation as running Hecate with Supervisord.  In this mode there is no process management, and the daemon process will run in the foreground.
 
-== Help ==
+## Help
 ```
 usage: hecate daemon [-h] [--frequency FREQUENCY] [--jitter JITTER]
 
@@ -12,11 +12,11 @@ optional arguments:
                         The amount to potentially jitter the frequency
 ```
 
-== Options ==
+## Options
 * `--frequency` - the frequency to run the daemon, specified in seconds.  The actual run rate will be affected by the jitter as well.
 * `--jitter` - the amount to jitter the run rate.  This serves as an upper bound for a randomly chosen number of seconds to offset each run.  This is meant to smooth load to the Consul fleet by randomizing the time that hosts will pull data.  i.e. prevent a fleet of hosts that initialized at the same time from browning out Consul.
 
- == Running the Daemon ==
+## Running the Daemon
 When running the daemon, the process will not background itself.  This mode of operation is meant to provide the ability to easily debug and troubleshoot issues.  You won't see any activity when running the daemon until the initial sleep period had elapsed.  If you are running the daemon interactively, you will most likely want to turn on verbose output using `-v` or a variant.  **NOTE:** The daemon MUST be run as root.
 
 ```
