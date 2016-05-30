@@ -40,6 +40,9 @@ pinky:bin ncfritz$ hecate delete --user ncfritz --host test.ncfritz.net
 
 This operation is permanent and can cause disruption to user SSH access to systems!
 
+The following keys will be deleted for user ncfritz:
+test.ncfritz.net  
+
 Confirm delete [y/N]: y
 ```
 
