@@ -23,13 +23,13 @@ Please allow approximately 3 hours for public key propagation
 ## Re-Provision an Existing Key
 Delete the current key from Consul
 ```
-inky:bin ncfritz$ ./hecate delete --user ncfritz --force
+pinky:bin ncfritz$ ./hecate delete --user ncfritz --force
 Deleting key at: ssh/authorized_keys/ncfritz/pinky.local
 ```
 
 Provision the key in Consul.  **NOTE:** Since an existing SSH key pair is found for the user, a new key pair will not be generated - the existing public key will be uploaded.  It is possible to generate a new local SSH key pair and upload the resulting public key by specifying the `--overwrite` flag.
 ```
-inky:bin ncfritz$ hecate provision
+pinky:bin ncfritz$ hecate provision
 Public key uploaded successfully... user ncfritz is now provisioned for host pinky.local
 Please allow approximately 3 hours for public key propagation
 ```
