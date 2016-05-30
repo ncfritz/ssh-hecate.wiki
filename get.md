@@ -15,12 +15,12 @@ optional arguments:
 ```
 
 ## Options
-* `--user` - The user name to retrieve the public key for, defaults to the user running the command
-* `--host` - The hostname to retrieve the key for, defaults to the current host
+* `--user` - the user name to retrieve the public key for, defaults to the user running the command
+* `--host` - the hostname to retrieve the key for, defaults to the current host
 
 ## Get a Key for a Specific User and Host
 ```
-pinky:bin ncfritz$ ./hecate get --user ncfritz --host test.ncfritz.net
+pinky:bin ncfritz$ hecate get --user ncfritz --host test.ncfritz.net
 
 ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCqsEYvyF0HYKicHRAEspU1RM19fqi8Lh6wal+c8zQw8BCVDanKzRObEka2DkFLWtOMV4f6LgcmlKrWQR88wgsrKY6+Zg3Cssl4AuUIPhqbHIi8SxJ7A+Xrk25MYF0/M1EQ9lnzjXMqfcTnEU+0ElNO4nQO8b0GWYhBz828vgxlQv59PtA1t/e72gnavrn/5LM1wnA1SLCrwXU8oLXU4ImR+ksl4XJ5zeXOT8n2RtPNtc+ui8PO7uS1A+CnJl+jQFe5oQ1NSRgwKa+xLMuWLPmScqdKiE2fmZ2Uu4cttYMj317zI5omrG4o0rra+xvGQIkRi6gf27rNNJK0xPHs5gEL
 ```
