@@ -23,7 +23,7 @@ On-disk config is stored in JSON format as follows:
 
 All configuration is optional, however, Hecate requires a `consul_host` and a `consul_port` to operate properly.  By default these values are not set.
 
-== Help ==
+## Help
 ```
 usage: hecate config [-h] [--global] [--edit]
 
@@ -33,11 +33,11 @@ optional arguments:
   --edit, -e    Edit configuration
 ```
 
-== Options ==
+## Options
 * `--edit` - creates or overwrites the existing configuration and stores it to disk
 * `--global` - when specified with `--edit`, this will modify the global configuration - `/usr/local/hecate/etc/config.json`.  When not specified, the local user config will be edited - `~/.hecate/config.json`
 
-== Show Configuration ==
+## Show Configuration
 ```
 Pinky:bin ncfritz$ ./hecate config
 
@@ -66,7 +66,7 @@ Pinky:bin ncfritz$ ./hecate --consul-data-center test --consul-verify-ssl config
   Merged | 10.10.15.23                    | 8675        | 88c94d8f-885b-40ec-ad50-b839d64f48ac     | test                           | True
 ```
 
-== Edit/Create Configuration ==
+## Edit/Create Configuration
 ```
 Pinky:bin ncfritz$ sudo ./hecate config --edit --globl
 Password:
